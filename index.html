@@ -25,7 +25,9 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 :focus-visible{outline:2px solid #111;outline-offset:3px}
 .rev{position:absolute;inset:0;z-index:0;pointer-events:none;transform:scaleX(-1);color:#111;opacity:.075;font-family:'Courier Prime',monospace;text-transform:uppercase;overflow:hidden}
 .rev p{margin:0}
-.vd .sc{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(14,minmax(46px,auto));column-gap:18px;min-height:calc(100vh - 56px)}
+.vd .sc{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(46px,auto));column-gap:18px;min-height:calc(100vh - 56px);padding-bottom:120px;box-sizing:border-box}
+.vd .ft{position:fixed;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:28px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.vd .ft>*{pointer-events:auto}
 .vd .h{font:700 22px/1 Barlow,sans-serif;color:#111;margin:0}
 .vd .b{font:400 12.5px/1.45 'Courier Prime',monospace;color:#111;margin:0}
 .vd .rev{filter:blur(3.2px);padding:34px clamp(18px,3vw,44px);box-sizing:border-box}
@@ -82,16 +84,22 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 <p class="b ink" style="grid-column:8 / span 4;grid-row:11;padding-top:28px;filter:blur(.45px);transform:var(--mid)">we think the reversal is already underway,<br>though no one is talking about it yet.<br>we think there is something worth building<br>in the spaces between what died<br>and what hasn’t been born yet.</p>
 <p class="b ink" style="grid-column:6 / span 4;grid-row:12;filter:blur(.35px);transform:var(--far)">we are small. we are patient.<br>we are gathering the things we believe in<br>and we are waiting for others to notice<br>that waiting itself has become an act of resistance.</p>
 
-<form action="https://archivalhaunt.substack.com/api/v1/free" method="post" target="_blank" style="grid-column:1 / span 4;grid-row:13 / span 2;align-self:end;display:flex;flex-direction:column;gap:8px;min-width:0">
+</main>
+
+<!-- footer: fixed to the bottom corners of the window, over the text when the window is short -->
+<footer class="ft">
+<form action="https://archivalhaunt.substack.com/api/v1/free" method="post" target="_blank" style="width:clamp(220px,28vw,380px);display:flex;flex-direction:column;gap:8px;min-width:0">
 <label for="sa" class="b">for those who are interested</label>
 <div style="display:flex;align-items:flex-end;gap:12px">
 <input id="sa" name="email" type="email" required autocomplete="email" placeholder="email" style="flex:1;min-width:0;height:44px;border:0;border-bottom:1.5px solid #111;background:transparent;font:400 16px 'Courier Prime',monospace;color:#111;padding:0">
 <button type="submit" class="send">send</button>
 </div>
 </form>
-<p class="h ink tn" style="grid-column:9 / span 4;grid-row:13;align-self:end;text-align:right;font-size:16px;" data-toner="0.8">signed: archival haunt</p>
-<p class="b" style="grid-column:9 / span 4;grid-row:14;align-self:end;text-align:right"><a href="mailto:info@archivalhaunt.com">info@archivalhaunt.com</a></p>
-</main>
+<div style="text-align:right">
+<p class="h ink tn" style="font-size:16px" data-toner="0.8">signed: archival haunt</p>
+<p class="b" style="margin-top:14px"><a href="mailto:info@archivalhaunt.com">info@archivalhaunt.com</a></p>
+</div>
+</footer>
 </div>
 </div>
 
