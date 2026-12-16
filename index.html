@@ -17,9 +17,8 @@ a{color:#111;transition:color 250ms}a:hover,a:active{color:#CF5A16}
 .send{border:0;background:transparent;font:700 16px Barlow,sans-serif;color:#111;cursor:pointer;padding:0 4px;height:44px}
 .send:hover{text-decoration:underline}
 input:focus{outline:none;border-bottom-width:2.5px!important}
-.tn{filter:url(#toner)!important;text-shadow:none!important}
-.tn:hover,.tn:active{filter:url(#toner)!important}
-.tn .l{display:inline-block;filter:blur(var(--b,0));transition:filter 450ms ease}
+.tn{text-shadow:none!important}
+.tn .l{display:inline-block;filter:blur(var(--b,0));text-shadow:0 0 .3px #111,0 0 .3px #111;transition:filter 450ms ease}
 .tn:hover .l,.tn:active .l{filter:blur(0)}
 .tn .w{white-space:nowrap}
 :focus-visible{outline:2px solid #111;outline-offset:3px}
@@ -39,18 +38,12 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 @media(max-width:760px){.vd{display:none}}
 @media(min-width:761px){.vm{display:none}}
 @media(prefers-reduced-motion:reduce){.ink{transition:none;transform:none!important}}
-/* Safari and every iOS browser (WebKit): SVG filters on text render at low resolution there and go soft
-   while the element moves, so the toner and block blur are swapped for text-shadow, which WebKit draws sharp */
-.wk .tn{filter:none!important}
-.wk .tn .l{text-shadow:0 0 .3px #111,0 0 .3px #111}
+/* Safari and every iOS browser (WebKit): filters on text render at low resolution there and go soft
+   while the element moves, so the blur on the typewriter blocks is swapped for text-shadow, which WebKit draws sharp */
 .wk .ink:not(.tn){filter:none!important;text-shadow:0 0 .8px rgba(17,17,17,.5)}
 </style>
 </head>
 <body>
-<!-- toner: blurs each word slightly, then pushes the soft edge back toward solid ink.
-     Shared by both layouts, so it lives outside them (a filter inside a hidden layout would not render). -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="toner" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.42"></feGaussianBlur><feComponentTransfer><feFuncA type="linear" slope="1.55" intercept="-0.03"></feFuncA></feComponentTransfer></filter></defs></svg>
-
 <!-- desktop: 12-column scatter -->
 <div class="vd">
 <div style="position:relative;min-height:100vh;background:#f4f3ef;padding:28px clamp(18px,3vw,44px);box-sizing:border-box;overflow:hidden">
@@ -79,7 +72,7 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 
 <p class="ink tn" style="grid-column:7 / span 6;grid-row:7 / span 2;margin:0;font:700 26px/1.08 Barlow,sans-serif;color:#111;transform:var(--far)" data-toner="1.2">we watched it happen.<br>we watched the people who made things<br>get quieter.</p>
 
-<p class="b ink" style="grid-column:6 / span 2;grid-row:9;color:#555;align-self:center;filter:blur(.6px);transform:var(--mid)">a few of us left</p>
+<p class="b ink" style="grid-column:6 / span 2;grid-row:9;color:#555;align-self:center;filter:blur(.6px);transform:var(--mid)">a few of us are left</p>
 
 <span class="h ink tn" style="grid-column:2 / span 2;grid-row:10;align-self:end;transform:var(--near)" data-toner="1.0">to</span>
 <span class="h ink tn" style="grid-column:4 / span 2;grid-row:10;align-self:end;transform:var(--far)" data-toner="1.0">whoever</span>
@@ -93,8 +86,8 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 
 <!-- footer: fixed to the bottom corners of the window, over the text when the window is short -->
 <footer class="ft">
-<form action="https://archivalhaunt.substack.com/api/v1/free" method="post" target="_blank" style="width:clamp(220px,28vw,380px);display:flex;flex-direction:column;gap:8px;min-width:0">
-<label for="sa" class="b">for those who are interested</label>
+<form action="https://archivalhaunt.substack.com/api/v1/free" method="post" target="_blank" style="width:clamp(220px,28vw,380px);display:flex;flex-direction:column;min-width:0">
+<label for="sa" class="b ink" style="display:block;margin-bottom:-3px;filter:blur(.3px)">for those who are interested</label>
 <div style="display:flex;align-items:flex-end;gap:12px">
 <input id="sa" name="email" type="email" required autocomplete="email" placeholder="email" style="flex:1;min-width:0;height:44px;border:0;border-bottom:1.5px solid #111;background:transparent;font:400 16px 'Courier Prime',monospace;color:#111;padding:0">
 <button type="submit" class="send">send</button>
@@ -136,7 +129,7 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 
 <p class="ink tn" style="grid-column:1 / span 6;grid-row:7;margin:10px 0 0;font:700 22px/1.08 Barlow,sans-serif;color:#111;transform:var(--far)" data-toner="1.1">we watched it happen.<br>we watched the people<br>who made things<br>get quieter.</p>
 
-<p class="b ink" style="grid-column:4 / span 3;grid-row:8;color:#555;align-self:center;filter:blur(.6px);transform:var(--mid)">a few of us left</p>
+<p class="b ink" style="grid-column:4 / span 3;grid-row:8;color:#555;align-self:center;filter:blur(.6px);transform:var(--mid)">a few of us are left</p>
 
 <span class="h ink tn" style="grid-column:1;grid-row:9;align-self:end;transform:var(--near)" data-toner="1.0">to</span>
 <span class="h ink tn" style="grid-column:3 / span 3;grid-row:9;align-self:end;transform:var(--far)" data-toner="1.0">whoever</span>
@@ -148,8 +141,8 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 
 <p class="h ink tn" style="grid-column:1 / span 6;grid-row:14;text-align:right;font-size:15px;padding-top:18px;" data-toner="0.8">signed: archival haunt</p>
 
-<form action="https://archivalhaunt.substack.com/api/v1/free" method="post" target="_blank" style="grid-column:1 / span 6;grid-row:15;padding-top:26px;display:flex;flex-direction:column;gap:8px;min-width:0">
-<label for="sm" class="b">for those who are interested</label>
+<form action="https://archivalhaunt.substack.com/api/v1/free" method="post" target="_blank" style="grid-column:1 / span 6;grid-row:15;padding-top:26px;display:flex;flex-direction:column;min-width:0">
+<label for="sm" class="b ink" style="display:block;margin-bottom:-3px;filter:blur(.3px)">for those who are interested</label>
 <div style="display:flex;align-items:flex-end;gap:12px">
 <input id="sm" name="email" type="email" required autocomplete="email" placeholder="email" style="flex:1;min-width:0;height:44px;border:0;border-bottom:1.5px solid #111;background:transparent;font:400 16px 'Courier Prime',monospace;color:#111;padding:0">
 <button type="submit" class="send">send</button>
@@ -216,10 +209,12 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
   // drift: blocks sit at three depths and follow the pointer a little
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layers = [[document.querySelector('.vd'), 14, 1], [document.querySelector('.vm'), 8, 0.5]];
+  // offsets land on whole device pixels: text resting between pixels is resampled and goes soft
+  const dpr = window.devicePixelRatio || 1, snap = (v) => Math.round(v * dpr) / dpr;
   const set = (x, y) => {
     for (const [el, d, ky] of layers) {
       for (const [name, k] of [['--near', 0.3], ['--mid', 0.65], ['--far', 1]]) {
-        el.style.setProperty(name, `translate(${(x * d * k).toFixed(1)}px, ${(y * d * k * ky).toFixed(1)}px)`);
+        el.style.setProperty(name, `translate(${snap(x * d * k)}px, ${snap(y * d * k * ky)}px)`);
       }
     }
   };

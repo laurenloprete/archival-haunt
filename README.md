@@ -16,7 +16,7 @@ The memo is set as type across a sparse grid, words spread with wide gaps, on wa
 - **Two layouts.** `.vd` is a 12-column desktop grid, `.vm` a 6-column phone grid. One shows at a time: the switch is at 760px.
 - **Fonts.** Headers in Barlow Bold, body in Courier Prime, both from Google Fonts.
 - **Live date.** The date under the name is filled in by script with the visitor's current month and year, lowercase ("december 2026").
-- **Drift.** Each block sits at one of three depths (`--near`, `--mid`, `--far`) and follows the pointer a few pixels, more on desktop than on the phone. Off under `prefers-reduced-motion`.
+- **Drift.** Each block sits at one of three depths (`--near`, `--mid`, `--far`) and follows the pointer a few pixels, more on desktop than on the phone. Offsets are snapped to whole device pixels, so resting text is never resampled between pixels. Off under `prefers-reduced-motion`.
 - **Paper.** Two `feTurbulence` layers: fine grain over the page and faint large mottling under it.
 - **Show-through.** A second page, mirrored with `scaleX(-1)`, very faint and blurred, as if printed on the back of the sheet. It is decoration only (`aria-hidden`).
 - **Hover.** Only links turn orange (`#CF5A16`). Blocks of type sharpen out of their blur on hover or tap.
@@ -24,17 +24,17 @@ The memo is set as type across a sparse grid, words spread with wide gaps, on wa
 
 ## Toner type
 
-The Barlow words carry `data-toner="<scale>"`. On load, a script splits each into one span per letter with its own blur, then the `#toner` SVG filter on the whole word blurs slightly and pushes the soft edge back toward solid, so letters thicken and stay dense instead of fading to grey.
+The Barlow words carry `data-toner="<scale>"`. On load, a script splits each into one span per letter with its own blur. Each letter also carries a tight double `text-shadow` (0.3px), which thickens it without softening its edge. There is no filter on the whole word: a word-level blur softened every stem too, and read as plain blur on Chromium and WebKit.
 
 - Stems (i, l, t, n, h, v...) stay nearly sharp. Bowls and curves (a, c, o, r, s, u, d...) go soft.
 - Only every other `e` softens.
 - When the same letter sits directly under itself on the next line (the stacked "we watched"), only one of the two is soft.
 - `scale` raises the blur for larger type: 1.2 for the bold passage on desktop.
-- The `#toner` filter lives outside both layouts, since a filter inside a hidden layout would not render.
 - The word keeps an `aria-label`, so screen readers read it whole, not letter by letter.
 
 ## Sign-up and email
 
+- The label sits 10px above the input's text, set like the typewriter paragraphs.
 - The form posts straight to Substack's subscribe endpoint, `https://archivalhaunt.substack.com/api/v1/free`, with the field named `email`, and opens Substack's confirmation in a new tab.
 - `info@archivalhaunt.com` is a `mailto:` link.
 
@@ -48,4 +48,4 @@ Then open http://localhost:4173.
 
 ## Safari and iOS
 
-Every browser on iOS, and Safari on the Mac, renders SVG filters on HTML text at low resolution and redraws them soft when the element moves. On WebKit the script adds `wk` to `<html>`, and the styles then swap the `#toner` filter for a double 0.3px `text-shadow` on each letter, and the blur on the typewriter blocks for a soft `text-shadow`. The per-letter CSS blur stays.
+Every browser on iOS, and Safari on the Mac, renders filters on HTML text at low resolution and redraws them soft when the element moves. On WebKit the script adds `wk` to `<html>`, and the styles then swap the blur on the typewriter blocks for a soft `text-shadow`. The per-letter CSS blur on the Barlow words stays.
