@@ -24,12 +24,13 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 :focus-visible{outline:2px solid #111;outline-offset:3px}
 .rev{position:absolute;inset:0;z-index:0;pointer-events:none;transform:scaleX(-1);color:#111;opacity:.075;font-family:'Courier Prime',monospace;text-transform:uppercase;overflow:hidden}
 .rev p{margin:0}
-.vd .sc{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(46px,auto));column-gap:18px;min-height:calc(100vh - 56px);padding-bottom:120px;box-sizing:border-box}
-.vd .ft{position:fixed;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:28px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.vd .sc{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(41px,auto));column-gap:16px;min-height:calc(100vh - 50px);padding-bottom:108px;box-sizing:border-box}
+.vd .ft{position:fixed;left:clamp(16px,2.7vw,40px);right:clamp(16px,2.7vw,40px);bottom:25px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:22px;pointer-events:none}
+.vd .send{font-size:14.4px;height:40px}
 .vd .ft>*{pointer-events:auto}
-.vd .h{font:700 22px/1 Barlow,sans-serif;color:#111;margin:0}
-.vd .b{font:400 12.5px/1.45 'Courier Prime',monospace;color:#111;margin:0}
-.vd .rev{filter:blur(3.2px);padding:34px clamp(18px,3vw,44px);box-sizing:border-box}
+.vd .h{font:700 19.8px/1 Barlow,sans-serif;color:#111;margin:0}
+.vd .b{font:400 11.25px/1.45 'Courier Prime',monospace;color:#111;margin:0}
+.vd .rev{filter:blur(2.9px);padding:31px clamp(16px,2.7vw,40px);box-sizing:border-box}
 .vm .sc{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(36px,auto);column-gap:10px;row-gap:14px}
 .vm .h{font:700 20px/1 Barlow,sans-serif;color:#111;margin:0}
 .vm .b{font:400 11.5px/1.5 'Courier Prime',monospace;color:#111;margin:0}
@@ -46,18 +47,18 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 <body>
 <!-- desktop: 12-column scatter -->
 <div class="vd">
-<div style="position:relative;min-height:100vh;background:#f4f3ef;padding:28px clamp(18px,3vw,44px);box-sizing:border-box;overflow:hidden">
+<div style="position:relative;min-height:100vh;background:#f4f3ef;padding:25px clamp(16px,2.7vw,40px);box-sizing:border-box;overflow:hidden">
 
 <svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.1"><filter id="gr-d"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#gr-d)"></rect></svg>
 <svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.07"><filter id="mt-d"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#mt-d)"></rect></svg>
 
 <div class="rev" aria-hidden="true">
-<p style="position:absolute;top:34px;right:clamp(18px,3vw,44px);width:52%;font-size:34px;line-height:1.08;text-align:right">Archival Haunt<br>file no. 001<br>for internal circulation</p>
-<p style="position:absolute;top:290px;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);font-size:15px;line-height:1.5;text-align:justify">We were certain for so long that the machinery would keep us. That what we made would stay made, that words would hold their shape, that crowds would gather in the same rooms to witness the same things. Somewhere along the way we stopped believing in the value of standing still with something difficult.</p>
-<p style="position:absolute;top:430px;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);font-size:15px;line-height:1.5;text-align:justify">The world asked us to move faster, to simplify, to bundle everything into smaller and smaller boxes until it fit on a screen. We watched it happen. We watched the people who made things get quieter. There are a few of us left who think differently about this.</p>
-<p style="position:absolute;top:570px;left:clamp(18px,3vw,44px);width:70%;font-size:15px;line-height:1.5">We think the reversal is already underway, though no one is talking about it yet. We are small. We are patient.</p>
-<p style="position:absolute;bottom:250px;right:clamp(18px,3vw,44px);font-size:30px;line-height:1.1;text-align:right">Correspondence</p>
-<p style="position:absolute;bottom:60px;right:clamp(18px,3vw,44px);width:40%;font-size:15px;line-height:1.5;text-align:right">Received<br>to whoever might be listening<br>signed: archival haunt<br>held until further notice</p>
+<p style="position:absolute;top:31px;right:clamp(16px,2.7vw,40px);width:52%;font-size:31px;line-height:1.08;text-align:right">Archival Haunt<br>file no. 001<br>for internal circulation</p>
+<p style="position:absolute;top:261px;left:clamp(16px,2.7vw,40px);right:clamp(16px,2.7vw,40px);font-size:13.5px;line-height:1.5;text-align:justify">We were certain for so long that the machinery would keep us. That what we made would stay made, that words would hold their shape, that crowds would gather in the same rooms to witness the same things. Somewhere along the way we stopped believing in the value of standing still with something difficult.</p>
+<p style="position:absolute;top:387px;left:clamp(16px,2.7vw,40px);right:clamp(16px,2.7vw,40px);font-size:13.5px;line-height:1.5;text-align:justify">The world asked us to move faster, to simplify, to bundle everything into smaller and smaller boxes until it fit on a screen. We watched it happen. We watched the people who made things get quieter. There are a few of us left who think differently about this.</p>
+<p style="position:absolute;top:513px;left:clamp(16px,2.7vw,40px);width:70%;font-size:13.5px;line-height:1.5">We think the reversal is already underway, though no one is talking about it yet. We are small. We are patient.</p>
+<p style="position:absolute;bottom:225px;right:clamp(16px,2.7vw,40px);font-size:27px;line-height:1.1;text-align:right">Correspondence</p>
+<p style="position:absolute;bottom:54px;right:clamp(16px,2.7vw,40px);width:40%;font-size:13.5px;line-height:1.5;text-align:right">Received<br>to whoever might be listening<br>signed: archival haunt<br>held until further notice</p>
 </div>
 
 <main class="sc">
@@ -70,7 +71,7 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 <p class="b ink" style="grid-column:6 / span 4;grid-row:5;filter:blur(.55px);transform:var(--far)">that crowds would gather in the same rooms<br>to witness the same things.<br>somewhere along the way we stopped believing<br>in the value of standing still with something difficult.</p>
 <p class="b ink" style="grid-column:8 / span 5;grid-row:6;filter:blur(.4px);transform:var(--near)">the world asked us to move faster, to simplify,<br>to bundle everything into smaller and smaller boxes<br>until it fit on a screen.</p>
 
-<p class="ink tn" style="grid-column:7 / span 6;grid-row:7 / span 2;margin:0;font:700 26px/1.08 Barlow,sans-serif;color:#111;transform:var(--far)" data-toner="1.2">we watched it happen.<br>we watched the people who made things<br>get quieter.</p>
+<p class="ink tn" style="grid-column:7 / span 6;grid-row:7 / span 2;margin:0;font:700 23.4px/1.08 Barlow,sans-serif;color:#111;transform:var(--far)" data-toner="1.2">we watched it happen.<br>we watched the people who made things<br>get quieter.</p>
 
 <p class="b ink" style="grid-column:6 / span 2;grid-row:9;color:#555;align-self:center;filter:blur(.6px);transform:var(--mid)">a few of us are left</p>
 
@@ -79,23 +80,23 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 <span class="h ink tn" style="grid-column:7 / span 2;grid-row:10;align-self:end;transform:var(--mid)" data-toner="1.0">might be</span>
 <span class="h ink tn" style="grid-column:11 / span 2;grid-row:10;align-self:end;transform:var(--near)" data-toner="1.0">listening</span>
 
-<p class="b ink" style="grid-column:8 / span 4;grid-row:11;padding-top:28px;filter:blur(.45px);transform:var(--mid)">we think the reversal is already underway,<br>though no one is talking about it yet.<br>we think there is something worth building<br>in the spaces between what died<br>and what hasn’t been born yet.</p>
+<p class="b ink" style="grid-column:8 / span 4;grid-row:11;padding-top:25px;filter:blur(.45px);transform:var(--mid)">we think the reversal is already underway,<br>though no one is talking about it yet.<br>we think there is something worth building<br>in the spaces between what died<br>and what hasn’t been born yet.</p>
 <p class="b ink" style="grid-column:6 / span 4;grid-row:12;filter:blur(.35px);transform:var(--far)">we are small. we are patient.<br>we are gathering the things we believe in<br>and we are waiting for others to notice<br>that waiting itself has become an act of resistance.</p>
 
 </main>
 
 <!-- footer: fixed to the bottom corners of the window, over the text when the window is short -->
 <footer class="ft">
-<form action="https://archivalhaunt.substack.com/api/v1/free" method="post" target="_blank" style="width:clamp(220px,28vw,380px);display:flex;flex-direction:column;min-width:0">
+<form action="https://archivalhaunt.substack.com/api/v1/free" method="post" target="_blank" style="width:clamp(198px,28vw,342px);display:flex;flex-direction:column;min-width:0">
 <label for="sa" class="b ink" style="display:block;margin-bottom:-3px;filter:blur(.3px)">for those who are interested</label>
 <div style="display:flex;align-items:flex-end;gap:12px">
-<input id="sa" name="email" type="email" required autocomplete="email" placeholder="email" style="flex:1;min-width:0;height:44px;border:0;border-bottom:1.5px solid #111;background:transparent;font:400 16px 'Courier Prime',monospace;color:#111;padding:0">
+<input id="sa" name="email" type="email" required autocomplete="email" placeholder="email" style="flex:1;min-width:0;height:40px;border:0;border-bottom:1.5px solid #111;background:transparent;font:400 14.4px 'Courier Prime',monospace;color:#111;padding:0">
 <button type="submit" class="send">send</button>
 </div>
 </form>
 <div style="text-align:right">
-<p class="h ink tn" style="font-size:16px" data-toner="0.8">signed: archival haunt</p>
-<p class="b" style="margin-top:14px"><a href="mailto:info@archivalhaunt.com">info@archivalhaunt.com</a></p>
+<p class="h ink tn" style="font-size:14.4px" data-toner="0.8">signed: archival haunt</p>
+<p class="b" style="margin-top:13px"><a href="mailto:info@archivalhaunt.com">info@archivalhaunt.com</a></p>
 </div>
 </footer>
 </div>

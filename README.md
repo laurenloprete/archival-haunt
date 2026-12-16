@@ -14,6 +14,7 @@ Splash page. Static HTML, no build step, no dependencies beyond two Google Fonts
 The memo is set as type across a sparse grid, words spread with wide gaps, on warm paper (`#f4f3ef`).
 
 - **Two layouts.** `.vd` is a 12-column desktop grid, `.vm` a 6-column phone grid. One shows at a time: the switch is at 760px.
+- **Scale.** The desktop layout's fixed sizes (type, margins, gaps, row heights, the footer) are set at 90% of their first values, matching how the page looked at 90% browser zoom. The grid columns still fill the window, so the type sits smaller within the same spread.
 - **Fonts.** Headers in Barlow Bold, body in Courier Prime, both from Google Fonts.
 - **Live date.** The date under the name is filled in by script with the visitor's current month and year, lowercase ("december 2026").
 - **Drift.** Each block sits at one of three depths (`--near`, `--mid`, `--far`) and follows the pointer a few pixels, more on desktop than on the phone. The easing runs in script with `requestAnimationFrame` and stops once it settles; there is no CSS transform transition, which would slide the blocks by fractional pixels and soften the text while it ran. Offsets are snapped to whole device pixels, and each block has `will-change: transform`, so a move is a pixel-aligned translate of an already-drawn layer. Off under `prefers-reduced-motion`.
