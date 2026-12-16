@@ -1,41 +1,42 @@
 # archival haunt
 
-Splash page. Static HTML, no build step, no dependencies.
+Splash page. Static HTML, no build step, no dependencies beyond two Google Fonts.
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole page. Logo SVG is inlined so CSS can drive the hover. |
-| `assets/memo.webp` | The memo scan, 1132×1390. |
-| `assets/logo.svg` | Standalone wordmark (default state, white on transparent), for reuse elsewhere. |
+| `index.html` | The whole page: a desktop layout and a mobile layout, styles and script inline. |
+| `assets/memo.webp`, `assets/logo.svg` | From the previous splash page. No longer used by `index.html`; kept for reference. |
 | `.claude/launch.json` | Local preview config. |
 
-## The background color
+## The page
 
-`#000000`, and that is not a guess. The memo's outer margin was sampled
-pixel by pixel: solid `(0,0,0)` in all four corners, and 96.5% of the
-border pixels. Matching it exactly means the scan's ragged edges dissolve
-into the page with no seam or bounding box.
+The memo is set as type across a sparse grid, words spread with wide gaps, on warm paper (`#f4f3ef`).
 
-The paper itself is a much lighter green-charcoal, about `#232524` — that
-is the value to use if you ever want the background to match the
-*document* rather than its margin, at the cost of a visible rectangle
-around the image.
+- **Two layouts.** `.vd` is a 12-column desktop grid, `.vm` a 6-column phone grid. One shows at a time: the switch is at 760px.
+- **Fonts.** Headers in Barlow Bold, body in Courier Prime, both from Google Fonts.
+- **Live date.** The date under the name is filled in by script with the visitor's current month and year, lowercase ("december 2026").
+- **Drift.** Each block sits at one of three depths (`--near`, `--mid`, `--far`) and follows the pointer a few pixels, more on desktop than on the phone. Off under `prefers-reduced-motion`.
+- **Paper.** Two `feTurbulence` layers: fine grain over the page and faint large mottling under it.
+- **Show-through.** A second page, mirrored with `scaleX(-1)`, very faint and blurred, as if printed on the back of the sheet. It is decoration only (`aria-hidden`).
+- **Hover.** Only links turn orange (`#CF5A16`). Blocks of type sharpen out of their blur on hover or tap.
 
-## The logo
+## Toner type
 
-Two states, taken from the Figma file (`node-id=19-11`) and exported as
-vector, so there is no webfont to load and no font to go missing:
+The Barlow words carry `data-toner="<scale>"`. On load, a script splits each into one span per letter with its own blur, then the `#toner` SVG filter on the whole word blurs slightly and pushes the soft edge back toward solid, so letters thicken and stay dense instead of fading to grey.
 
-- **Default** — wordmark with the hand-drawn strike through it.
-- **Hover / focus** — the strike fades out in place, leaving the name
-  clean. It does not move; only opacity changes.
+- Stems (i, l, t, n, h, v...) stay nearly sharp. Bowls and curves (a, c, o, r, s, u, d...) go soft.
+- Only every other `e` softens.
+- When the same letter sits directly under itself on the next line (the stacked "we watched"), only one of the two is soft.
+- `scale` raises the blur for larger type: 1.2 for the bold passage on desktop.
+- The `#toner` filter lives outside both layouts, since a filter inside a hidden layout would not render.
+- The word keeps an `aria-label`, so screen readers read it whole, not letter by letter.
 
-Both layers keep the 0.5 Gaussian blur from the source file, which is what
-puts the mark in the same soft-photocopy register as the memo.
+## Sign-up and email
 
-Honors `prefers-reduced-motion`.
+- The form posts straight to Substack's subscribe endpoint, `https://archivalhaunt.substack.com/api/v1/free`, with the field named `email`, and opens Substack's confirmation in a new tab.
+- `info@archivalhaunt.com` is a `mailto:` link.
 
 ## Running it locally
 
