@@ -7,7 +7,6 @@ Splash page. Static HTML, no build step, no dependencies beyond two Google Fonts
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole page: a desktop layout and a mobile layout, styles and script inline. |
-| `assets/memo.webp`, `assets/logo.svg` | From the previous splash page. No longer used by `index.html`; kept for reference. |
 | `.claude/launch.json` | Local preview config. |
 
 ## The page
