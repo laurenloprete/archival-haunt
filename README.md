@@ -21,6 +21,7 @@ The memo is set as type across a sparse grid, words spread with wide gaps, on wa
 - **Paper.** Two `feTurbulence` layers: fine grain over the page and faint large mottling under it.
 - **Show-through.** A second page, mirrored with `scaleX(-1)`, very faint and blurred, as if printed on the back of the sheet. It is decoration only (`aria-hidden`).
 - **Hover.** Only links turn orange (`#CF5A16`). Blocks of type sharpen out of their blur on hover or tap.
+- **Title.** On desktop "archival haunt" is fixed to the top-left corner of the window, laid on the same 12 columns as the grid so "haunt" keeps its column. The first grid row stays empty beneath it, so nothing below moves.
 - **Footer.** On desktop the sign-up form and the signature are fixed to the bottom corners of the window, inside the page margins, so they are never below the fold. On a short window they sit over the text. On the phone they stay in the flow at the end of the page.
 
 ## Toner type

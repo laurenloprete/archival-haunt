@@ -26,6 +26,8 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 .rev p{margin:0}
 .vd .sc{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(41px,auto));column-gap:16px;min-height:calc(100vh - 50px);padding-bottom:108px;box-sizing:border-box}
 .vd .ft{position:fixed;left:clamp(16px,2.7vw,40px);right:clamp(16px,2.7vw,40px);bottom:25px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:22px;pointer-events:none}
+.vd .hd{position:fixed;left:clamp(16px,2.7vw,40px);right:clamp(16px,2.7vw,40px);top:25px;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;pointer-events:none}
+.vd .ft>*,.vd .hd>*{pointer-events:auto}
 .vd .send{font-size:14.4px;height:40px}
 .vd .ft>*{pointer-events:auto}
 .vd .h{font:700 19.8px/1 Barlow,sans-serif;color:#111;margin:0}
@@ -61,10 +63,13 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 <p style="position:absolute;bottom:54px;right:clamp(16px,2.7vw,40px);width:40%;font-size:13.5px;line-height:1.5;text-align:right">Received<br>to whoever might be listening<br>signed: archival haunt<br>held until further notice</p>
 </div>
 
-<main class="sc">
-<h1 class="h ink tn" style="grid-column:1 / span 2;grid-row:1;transform:var(--far)" data-toner="1.0">archival</h1>
-<span class="h ink tn" style="grid-column:3 / span 2;grid-row:1;transform:var(--mid)" data-toner="1.0">haunt</span>
+<!-- title: fixed to the top-left corner of the window, on the same 12 columns as the grid below -->
+<header class="hd">
+<h1 class="h ink tn" style="grid-column:1 / span 2;transform:var(--far)" data-toner="1.0">archival</h1>
+<span class="h ink tn" style="grid-column:3 / span 2;transform:var(--mid)" data-toner="1.0">haunt</span>
+</header>
 
+<main class="sc">
 <p class="b ink" style="grid-column:5 / span 2;grid-row:2;color:#555;filter:blur(.5px);transform:var(--near)"><span class="today"></span></p>
 
 <p class="b ink" style="grid-column:5 / span 5;grid-row:4;filter:blur(.3px);transform:var(--mid)">we were certain for so long that the machinery would keep us.<br>that what we made would stay made,<br>that words would hold their shape.</p>
