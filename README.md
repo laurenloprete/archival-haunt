@@ -7,6 +7,7 @@ Splash page. Static HTML, no build step, no dependencies beyond two Google Fonts
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole page: a desktop layout and a mobile layout, styles and script inline. |
+| `favicon.png`, `icon-512.png`, `apple-touch-icon.png` | The icon: Barlow Bold "ah" on paper, the a soft and the h sharp, like the toner type. Drawn on a canvas with the Google Fonts Barlow and exported at 32, 512 and 180px. |
 | `.claude/launch.json` | Local preview config. |
 
 ## The page
