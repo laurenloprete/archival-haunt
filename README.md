@@ -16,7 +16,7 @@ The memo is set as type across a sparse grid, words spread with wide gaps, on wa
 - **Two layouts.** `.vd` is a 12-column desktop grid, `.vm` a 6-column phone grid. One shows at a time: the switch is at 760px.
 - **Fonts.** Headers in Barlow Bold, body in Courier Prime, both from Google Fonts.
 - **Live date.** The date under the name is filled in by script with the visitor's current month and year, lowercase ("december 2026").
-- **Drift.** Each block sits at one of three depths (`--near`, `--mid`, `--far`) and follows the pointer a few pixels, more on desktop than on the phone. Offsets are snapped to whole device pixels, so resting text is never resampled between pixels. Off under `prefers-reduced-motion`.
+- **Drift.** Each block sits at one of three depths (`--near`, `--mid`, `--far`) and follows the pointer a few pixels, more on desktop than on the phone. The easing runs in script with `requestAnimationFrame` and stops once it settles; there is no CSS transform transition, which would slide the blocks by fractional pixels and soften the text while it ran. Offsets are snapped to whole device pixels, and each block has `will-change: transform`, so a move is a pixel-aligned translate of an already-drawn layer. Off under `prefers-reduced-motion`.
 - **Paper.** Two `feTurbulence` layers: fine grain over the page and faint large mottling under it.
 - **Show-through.** A second page, mirrored with `scaleX(-1)`, very faint and blurred, as if printed on the back of the sheet. It is decoration only (`aria-hidden`).
 - **Hover.** Only links turn orange (`#CF5A16`). Blocks of type sharpen out of their blur on hover or tap.

@@ -12,7 +12,7 @@
 <style>
 body{margin:0;background:#f4f3ef}
 a{color:#111;transition:color 250ms}a:hover,a:active{color:#CF5A16}
-.ink{text-shadow:0 0 1.2px rgba(17,17,17,.45);transition:filter 450ms ease,transform 1400ms cubic-bezier(.2,.7,.2,1)}
+.ink{text-shadow:0 0 1.2px rgba(17,17,17,.45);transition:filter 450ms ease;will-change:transform}
 .ink:hover,.ink:active{filter:blur(0)!important}
 .send{border:0;background:transparent;font:700 16px Barlow,sans-serif;color:#111;cursor:pointer;padding:0 4px;height:44px}
 .send:hover{text-decoration:underline}
@@ -220,7 +220,18 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
   };
   set(0, 0);
   if (!calm) {
-    const move = (cx, cy) => set(cx / window.innerWidth - 0.5, cy / window.innerHeight - 0.5);
+    // eased in script one frame at a time, instead of a CSS transform transition: a transition
+    // slides each block by fractional pixels while it runs, and the text goes soft until it stops
+    let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    const step = () => {
+      cx += (tx - cx) * 0.05; cy += (ty - cy) * 0.05;
+      set(cx, cy);
+      if (Math.abs(tx - cx) > 0.0005 || Math.abs(ty - cy) > 0.0005) requestAnimationFrame(step); else { set(tx, ty); running = false; }
+    };
+    const move = (x, y) => {
+      tx = x / window.innerWidth - 0.5; ty = y / window.innerHeight - 0.5;
+      if (!running) { running = true; requestAnimationFrame(step); }
+    };
     window.addEventListener('pointermove', (e) => move(e.clientX, e.clientY), { passive: true });
     window.addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
   }
