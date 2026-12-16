@@ -12,7 +12,7 @@
 <style>
 body{margin:0;background:#f4f3ef}
 a{color:#111;transition:color 250ms}a:hover,a:active{color:#CF5A16}
-.ink{text-shadow:0 0 1.2px rgba(17,17,17,.45);transition:filter 450ms ease,transform 1400ms cubic-bezier(.2,.7,.2,1)}
+.ink{text-shadow:0 0 1.2px rgba(17,17,17,.45);transition:filter 450ms ease;will-change:transform}
 .ink:hover,.ink:active{filter:blur(0)!important}
 .send{border:0;background:transparent;font:700 16px Barlow,sans-serif;color:#111;cursor:pointer;padding:0 4px;height:44px}
 .send:hover{text-decoration:underline}
@@ -22,6 +22,7 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 .tn .l{display:inline-block;filter:blur(var(--b,0));transition:filter 450ms ease}
 .tn:hover .l,.tn:active .l{filter:blur(0)}
 .tn .w{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 :focus-visible{outline:2px solid #111;outline-offset:3px}
 .rev{position:absolute;inset:0;z-index:0;pointer-events:none;transform:scaleX(-1);color:#111;opacity:.075;font-family:'Courier Prime',monospace;text-transform:uppercase;overflow:hidden}
 .rev p{margin:0}
@@ -29,7 +30,8 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 .vd .ft{position:fixed;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:28px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
 .vd .ft>*{pointer-events:auto}
 .vd .h{font:700 22px/1 Barlow,sans-serif;color:#111;margin:0}
-.vd .b{font:400 12.5px/1.45 'Courier Prime',monospace;color:#111;margin:0}
+.vd .b{font:400 clamp(10.5px,0.87vw,12.5px)/1.45 'Courier Prime',monospace;color:#111;margin:0;white-space:nowrap}
+.vd .sc p.tn{white-space:nowrap;font-size:clamp(20px,1.8vw,26px)!important}
 .vd .rev{filter:blur(3.2px);padding:34px clamp(18px,3vw,44px);box-sizing:border-box}
 .vm .sc{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(36px,auto);column-gap:10px;row-gap:14px}
 .vm .h{font:700 20px/1 Barlow,sans-serif;color:#111;margin:0}
@@ -39,6 +41,13 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 @media(max-width:760px){.vd{display:none}}
 @media(min-width:761px){.vm{display:none}}
 @media(prefers-reduced-motion:reduce){.ink{transition:none;transform:none!important}}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.06;background-repeat:repeat}
+.mottle{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.035;background-size:100% 100%}
+/* Safari and every iOS browser (WebKit): SVG filters on text render at low resolution there,
+   so the toner and block blur are swapped for text-shadow, which WebKit draws sharp */
+.wk .tn{filter:none!important}
+.wk .tn .l{text-shadow:0 0 .3px #111,0 0 .3px #111}
+.wk .ink:not(.tn){filter:none!important;text-shadow:0 0 .8px rgba(17,17,17,.5)}
 </style>
 </head>
 <body>
@@ -50,8 +59,8 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 <div class="vd">
 <div style="position:relative;min-height:100vh;background:#f4f3ef;padding:28px clamp(18px,3vw,44px);box-sizing:border-box;overflow:hidden">
 
-<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.1"><filter id="gr-d"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#gr-d)"></rect></svg>
-<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.07"><filter id="mt-d"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#mt-d)"></rect></svg>
+<div class="grain" aria-hidden="true"></div>
+<div class="mottle" aria-hidden="true"></div>
 
 <div class="rev" aria-hidden="true">
 <p style="position:absolute;top:34px;right:clamp(18px,3vw,44px);width:52%;font-size:34px;line-height:1.08;text-align:right">Archival Haunt<br>file no. 001<br>for internal circulation</p>
@@ -107,8 +116,8 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 <div class="vm">
 <div style="position:relative;min-height:100vh;background:#f4f3ef;padding:22px 18px 28px;box-sizing:border-box;overflow:hidden">
 
-<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.1"><filter id="gr-m"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#gr-m)"></rect></svg>
-<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.07"><filter id="mt-m"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#mt-m)"></rect></svg>
+<div class="grain" aria-hidden="true"></div>
+<div class="mottle" aria-hidden="true"></div>
 
 <div class="rev" aria-hidden="true">
 <p style="top:24px;font-size:24px;line-height:1.08;text-align:right">Archival Haunt<br>file no. 001<br>for internal<br>circulation</p>
@@ -157,6 +166,22 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
 
 <script>
 {
+  // WebKit (Safari, and every browser on iOS) gets the text-shadow fallbacks in the styles
+  const ua = navigator.userAgent;
+  if (/AppleWebKit/.test(ua) && !/Chrome\/|Chromium|Edg\//.test(ua)) document.documentElement.classList.add('wk');
+
+  // paper: grain and mottling painted once into images, so nothing is recalculated as the page moves
+  const paint = (w, h, a) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'), img = x.createImageData(w, h);
+    for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = a; }
+    x.putImageData(img, 0, 0);
+    return 'url(' + c.toDataURL() + ')';
+  };
+  const grain = paint(256, 256, 255), mottle = paint(48, 32, 255);
+  document.querySelectorAll('.grain').forEach((el) => { el.style.backgroundImage = grain; });
+  document.querySelectorAll('.mottle').forEach((el) => { el.style.backgroundImage = mottle; });
+
   // live month and year, e.g. "december 2026"
   const today = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).toLowerCase();
   document.querySelectorAll('.today').forEach((el) => { el.textContent = today; });
@@ -168,10 +193,20 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
   const SOFT = 'acgoqrsubdpRCGOQSUBDPJ', STEM = 'iltkvwxyzfjnmhAVLNITHKMWXYZEF';
   const soft = [0.45, 0.55, 0.35, 0.6, 0.4], sharp = [0.05, 0.15, 0.1, 0.05, 0.25];
   const r2 = (v) => Math.round(v * 100) / 100;
+  // on 2x screens the same blur covers twice the pixels and reads heavier, so it is scaled down
+  const dense = window.devicePixelRatio >= 1.5, k = dense ? 0.6 : 1;
+  if (dense) {
+    document.querySelector('#toner feGaussianBlur').setAttribute('stdDeviation', '0.3');
+    document.querySelector('#toner feFuncA').setAttribute('slope', '1.35');
+    document.querySelectorAll('.ink:not(.tn)').forEach((el) => {
+      const m = el.style.filter.match(/blur\(([0-9.]+)px\)/);
+      if (m) el.style.filter = `blur(${r2(parseFloat(m[1]) * k)}px)`;
+    });
+  }
   const blurFor = (c, i, s) => r2(s * (c === 'e' ? (i % 2 === 0 ? soft[i % 5] : sharp[i % 5])
     : SOFT.includes(c) ? soft[i % 5] : STEM.includes(c) ? sharp[i % 5] : 0.2));
   document.querySelectorAll('[data-toner]').forEach((el) => {
-    const s = parseFloat(el.dataset.toner) || 1;
+    const s = (parseFloat(el.dataset.toner) || 1) * k;
     const lines = el.innerHTML.split(/<br\s*\/?>/i).map((t) => t.replace(/&amp;/g, '&'));
     let i = 0;
     const vals = lines.map((ln) => [...ln].map((c) => { const v = c === ' ' ? 0 : blurFor(c, i, s); i++; return v; }));
@@ -181,8 +216,11 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
         if (a[j] === b[j] && a[j] !== ' ' && vals[k - 1][j] >= 0.2 * s && vals[k][j] >= 0.2 * s) vals[k][j] = r2(0.08 * s);
       }
     }
-    el.setAttribute('aria-label', lines.join(' '));
     el.textContent = '';
+    const sr = document.createElement('span');
+    sr.className = 'sr';
+    sr.textContent = lines.join(' ');
+    el.appendChild(sr);
     lines.forEach((ln, k) => {
       if (k) el.appendChild(document.createElement('br'));
       let j = 0;
@@ -216,7 +254,17 @@ input:focus{outline:none;border-bottom-width:2.5px!important}
   };
   set(0, 0);
   if (!calm) {
-    const move = (cx, cy) => set(cx / window.innerWidth - 0.5, cy / window.innerHeight - 0.5);
+    // eased in script, one frame at a time, instead of restarting a CSS transition on every move
+    let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    const step = () => {
+      cx += (tx - cx) * 0.05; cy += (ty - cy) * 0.05;
+      set(cx, cy);
+      if (Math.abs(tx - cx) > 0.0005 || Math.abs(ty - cy) > 0.0005) requestAnimationFrame(step); else running = false;
+    };
+    const move = (x, y) => {
+      tx = x / window.innerWidth - 0.5; ty = y / window.innerHeight - 0.5;
+      if (!running) { running = true; requestAnimationFrame(step); }
+    };
     window.addEventListener('pointermove', (e) => move(e.clientX, e.clientY), { passive: true });
     window.addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
   }
